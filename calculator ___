@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Calculator</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: lightgray;
+            text-align: center;
+        }
+
+        .box {
+            background-color: white;
+            width: 250px;
+            margin: 100px auto;
+            padding: 20px;
+            border: 1px solid black;
+        }
+
+        input {
+            width: 200px;
+            height: 25px;
+        }
+
+        button {
+            width: 35px;
+            height: 35px;
+            margin: 3px;
+            font-size: 16px;
+        }
+
+        p {
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <h3>Calculator</h3>
+        <input type="text" id="num1" placeholder="First number">
+        <br><br>
+        <input type="text" id="num2" placeholder="Second number">
+        <br><br>
+
+        <button onclick="calc('+')">+</button>
+        <button onclick="calc('-')">-</button>
+        <button onclick="calc('*')">*</button>
+        <button onclick="calc('/')">/</button>
+        <button onclick="clearBox()">C</button>
+
+        <p id="ans">Result: </p>
+    </div>
+
+    <script>
+        function calc(op) {
+            var a = Number(document.getElementById("num1").value);
+            var b = Number(document.getElementById("num2").value);
+            var result = 0;
+
+            if (op == '+') {
+                result = a + b;
+            } 
+            else if (op == '-') {
+                result = a - b;
+            } 
+            else if (op == '*') {
+                result = a * b;
+            } 
+            else if (op == '/') {
+                result = a / b;
+            }
+
+            document.getElementById("ans").innerHTML = "Result: " + result;
+        }
+
+        function clearBox() {
+            document.getElementById("num1").value = "";
+            document.getElementById("num2").value = "";
+            document.getElementById("ans").innerHTML = "Result: ";
+        }
+    </script>
+
+</body>
+</html>
